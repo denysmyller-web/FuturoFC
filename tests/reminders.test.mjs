@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {reminderDefaults,validateSettings,reminderTargets} from '../dist/reminders.js';
+test('partida de domingo avisa no sábado no fuso de Cuiabá',()=>{const s={...reminderDefaults(),days:[0]};const target=reminderTargets(s,10,{},new Date('2026-11-28T14:00:00Z'));assert.equal(target.game,true);assert.equal(target.date,'2026-11-29');assert.equal(target.fee,false);assert.equal(target.afterHour,true)});
+test('não avisa jogo em dias diferentes nem antes do horário escolhido',()=>{const s={...reminderDefaults(),days:[1],hour:9};const target=reminderTargets(s,10,{},new Date('2026-11-28T12:00:00Z'));assert.equal(target.game,false);assert.equal(target.afterHour,false)});
+test('vencimento dia 1 avisa no último dia do mês e usa competência nova',()=>{const s=reminderDefaults();const target=reminderTargets(s,1,{},new Date('2026-12-31T14:00:00Z'));assert.equal(target.fee,true);assert.equal(target.period,'2027-01');assert.equal(target.date,'2027-01-01')});
+test('pagamento já registrado suprime o aviso financeiro',()=>{const s=reminderDefaults();assert.equal(reminderTargets(s,1,{'2027-01':5000},new Date('2026-12-31T14:00:00Z')).fee,false)});
+test('vencimento 31 em fevereiro usa o último dia, incluindo ano bissexto',()=>{assert.equal(reminderTargets(reminderDefaults(),31,{},new Date('2027-02-27T14:00:00Z')).fee,true);assert.equal(reminderTargets(reminderDefaults(),31,{},new Date('2028-02-28T14:00:00Z')).fee,true)});
+test('respeita a data do fuso do grupo na virada UTC',()=>{const target=reminderTargets({...reminderDefaults(),days:[0]},29,{},new Date('2026-11-29T02:00:00Z'));assert.equal(target.date,'2026-11-29');assert.equal(target.game,true);assert.equal(target.fee,true)});
+test('recusa dias e horários inválidos e remove dias repetidos',()=>{assert.throws(()=>validateSettings({days:[8]}));assert.throws(()=>validateSettings({matchTime:'24:30'}));assert.throws(()=>validateSettings({hour:25}));assert.throws(()=>validateSettings({timezone:'Planeta/Marte'}));assert.deepEqual(validateSettings({days:[6,1,6]}).days,[1,6])});

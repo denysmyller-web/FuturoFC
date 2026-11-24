@@ -1,0 +1,4 @@
+project_id = "futuro-fc-staging"
+[functions.reminder-dispatch]
+verify_jwt = false
+# Requests require X-Reminder-Secret. Service role stays inside the function.

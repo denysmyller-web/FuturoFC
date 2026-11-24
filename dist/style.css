@@ -6,3 +6,5 @@
 @media(max-width:440px){.arena{grid-template-columns:1fr 1fr;gap:12px}.match-center{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:center;gap:15px;padding:0 0 10px}.match-center .badge{margin:0}.match-center .versus{display:none}.match-center button{width:auto}.clock{font-size:3rem}.team .lineup li{font-size:.8rem}.page-heading .primary{font-size:.8rem;padding:11px}.page-heading{gap:12px}.stat-value{font-size:2rem}.stat-label{font-size:.75rem}.next-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.login-title{font-size:3.2rem}.login-story{padding:25px}.groups .grid2{gap:16px}}
 
 .group-switch{flex-shrink:0}.sidebar{overflow-y:auto}
+
+.weekday-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.weekday-options .check{border:1px solid var(--line);border-radius:9px;padding:13px}.weekday-options .check:has(input:checked){border-color:#bcff4660;background:#bcff460a}@media(max-width:850px){.sidebar nav{overflow-x:auto;justify-content:flex-start}.sidebar .nav-btn{flex:1 0 64px;min-width:64px}.sidebar .nav-btn span{font-size:.65rem}.sidebar{overflow:hidden}}

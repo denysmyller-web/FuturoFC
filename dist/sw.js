@@ -1,0 +1,5 @@
+// No private pages or financial responses are cached by this worker.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('push',event=>{let data={};try{data=event.data?.json()||{}}catch{}const title=typeof data.title==='string'?data.title:'Futuro FC';const body=typeof data.body==='string'?data.body:'Você tem um novo lembrete do seu grupo.';event.waitUntil(self.registration.showNotification(title,{body,icon:'./icon.svg',badge:'./icon.svg',tag:typeof data.tag==='string'?data.tag:'futurofc-reminder',data:{url:self.registration.scope},renotify:false}))});
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const tabs=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const tab of tabs)if(tab.url.startsWith(self.registration.scope)){await tab.focus();return}await self.clients.openWindow(self.registration.scope)})())});

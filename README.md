@@ -29,4 +29,10 @@ Câmera exige HTTPS e autorização do usuário. Leitura OCR baixa worker/WASM/i
 
 ## Verificação
 
+## Atualização: agenda e notificações
+
+A tela Lembretes permite ao administrador escolher dias da semana, horário da partida e horário/fuso dos avisos. Jogadores podem consultar a agenda e autorizar notificações no próprio dispositivo. Foi preparado envio Web Push um dia antes do jogo e da mensalidade em aberto, incluindo service worker, migração, dispatcher e cron. A ativação no servidor ainda está pendente porque o projeto Supabase não responde. Consulte backend/README.md. São agora 14 testes de domínio/calendário aprovados, além da validação SQL de agenda/inscrições/fila. Nenhum aviso remoto foi enviado nesta entrega.
+
+## Verificação da conversão inicial
+
 Sete testes de domínio aprovados: 15 chegadas, rodízio de A/B, sorteio por nível, goleiro/duplicação de presença, recebimento/estorno/caixa, exportação sem credenciais e leitura textual de comprovante. Sintaxe JavaScript validada. No navegador: cadastro e busca, chegada/fila, despesa, geração de QR, área do jogador, versão desktop e dimensões de celular. Integração autenticada com servidor real não testada nesta conversão devido à indisponibilidade do endpoint; câmera, upload e OCR reais dependem do teste com conta e comprovante do proprietário.
