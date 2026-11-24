@@ -23,7 +23,7 @@ O endpoint do Supabase retornou erro DNS em 24/11/2026. O painel exigia novo log
 
 ## Limitações de publicação
 
-Google, recuperação/exclusão de conta e cobrança continuam pendentes da integração anterior. Não há contratação nem cobrança automática na web. É necessário adaptar a cobrança à web antes de oferecer uma assinatura; Play Billing não foi portado como checkout web. SMTP de produção continua necessário para cadastro aberto. O período gratuito existente não é reiniciado pela conversão.
+Google, exclusão de conta e cobrança continuam pendentes da integração anterior. Não há contratação nem cobrança automática na web. É necessário adaptar a cobrança à web antes de oferecer uma assinatura; Play Billing não foi portado como checkout web. SMTP de produção continua necessário para cadastro aberto. O período gratuito existente não é reiniciado pela conversão.
 
 Câmera exige HTTPS e autorização do usuário. Leitura OCR baixa worker/WASM/idioma do Tesseract via CDN; processamento do documento ocorre no navegador. Fontes vêm do Google Fonts. QR, decodificador e PDF.js estão empacotados localmente em dist/vendor.js e pdf.worker.min.mjs, com avisos de licença.
 
@@ -40,3 +40,11 @@ Sete testes de domínio aprovados: 15 chegadas, rodízio de A/B, sorteio por ní
 ## Simulação de 20 atletas
 
 Abra /?simulacao=20-empate para uma partida fictícia já em andamento: 18 jogadores de linha, dois goleiros, seis na linha por time, primeiro jogo empatado em 0 × 0 com vantagem da equipe azul, que fica no segundo e sai no terceiro. O cronômetro começa com 5min30s restantes na segunda partida. Todos os dados são criados apenas na memória da aba; nenhum grupo real é alterado. Recarregar reinicia a simulação.
+
+## Confirmação e recuperação de senha
+
+O cadastro exige Senha e Confirmar senha iguais, de 8 a 128 caracteres. A tela de entrada oferece Esqueci minha senha, com resposta genérica de envio para não revelar a existência da conta. O link do Supabase retorna ao Site URL publicado e abre uma tela de Nova senha e Confirmar nova senha. O token do link é validado com Supabase Auth antes de permitir a redefinição; a sessão de recuperação é separada da sessão normal, os tokens são removidos da URL e o usuário precisa entrar novamente após salvar.
+
+Alterar senha também fica disponível nos cabeçalhos de Meus grupos e da área logada. Esse fluxo exige a senha atual correta antes de atualizar a credencial. Senhas não são persistidas no navegador. O SMTP Gmail e o Site URL foram configurados no painel pelo proprietário durante a validação; a entrega do e-mail e a troca de senha reais ainda devem ser verificadas por ele. Nenhuma senha real foi alterada pelos testes automatizados.
+
+Validação dessa atualização: testes de política/API com requisições simuladas e testes DOM isolados dos formulários, sem criar usuários nem enviar e-mails. Testes DOM: node tests/auth-ui.dom.mjs CAMINHO_ABSOLUTO_PARA_JSDOM_LIB_API_JS. A suíte padrão roda com npm test.

@@ -2,7 +2,7 @@
 
 ## Estado da entrega
 
-Tela Lembretes, agenda por grupo, regras de calendário, assinatura Web Push e service worker implementados. Migração testada em PostgreSQL/PGlite em memória. O endpoint mhlabmqrzbahqkpkdqfn.supabase.co continua sem DNS em 24/11/2026; não foi possível instalar a nova migração, configurar secrets, publicar a Edge Function ou ativar o cron no projeto real. Nenhum push real foi enviado. A interface mostra essa pendência, sem prometer notificações ativas.
+Tela Lembretes, agenda, service worker, dispatcher e cron implementados. O projeto Supabase foi restaurado e voltou a responder; o grupo e a conta existentes foram preservados. A migração 202611240003 foi aplicada com sucesso no SQL Editor em 24/11/2026. SMTP Gmail e Site URL foram configurados durante a validação. A Edge Function de push, as chaves VAPID e o cron ainda não foram ativados no projeto real; nenhum push remoto foi enviado. A interface mostra essa pendência.
 
 ## Regras
 
