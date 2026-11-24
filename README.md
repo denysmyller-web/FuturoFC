@@ -36,3 +36,7 @@ A tela Lembretes permite ao administrador escolher dias da semana, horário da p
 ## Verificação da conversão inicial
 
 Sete testes de domínio aprovados: 15 chegadas, rodízio de A/B, sorteio por nível, goleiro/duplicação de presença, recebimento/estorno/caixa, exportação sem credenciais e leitura textual de comprovante. Sintaxe JavaScript validada. No navegador: cadastro e busca, chegada/fila, despesa, geração de QR, área do jogador, versão desktop e dimensões de celular. Integração autenticada com servidor real não testada nesta conversão devido à indisponibilidade do endpoint; câmera, upload e OCR reais dependem do teste com conta e comprovante do proprietário.
+
+## Simulação de 20 atletas
+
+Abra /?simulacao=20-empate para uma partida fictícia já em andamento: 18 jogadores de linha, dois goleiros, seis na linha por time, primeiro jogo empatado em 0 × 0 com vantagem da equipe azul, que fica no segundo e sai no terceiro. O cronômetro começa com 5min30s restantes na segunda partida. Todos os dados são criados apenas na memória da aba; nenhum grupo real é alterado. Recarregar reinicia a simulação.
